@@ -39,7 +39,7 @@ def classify(image):
     with torch.no_grad():
         probs = torch.softmax(model(**inputs).logits, dim=-1)[0]
 
-    label = "AI" if int(probs.argmax()) == 1 else "Real"
+    label = model.config.id2label[int(probs.argmax())]
     return {"Real": float(probs[0]), "AI": float(probs[1])}, label
 
 
